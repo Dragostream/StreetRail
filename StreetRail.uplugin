@@ -1,0 +1,17 @@
+{
+  "FileVersion": 3,
+  "Version": 0,
+  "VersionName": "0.2.1",
+  "SemVersion": "0.2.1",
+  "GameVersion": ">=523335",
+  "FriendlyName": "Street Rail",
+  "Description": "Flexible railway viaducts that carry the game's own train tracks: single or double track, light or dark, laid in four clicks with pillars down to the ground. Prefab junctions (Y, T, diamond, 4-way) with switches and the game's signals already set.",
+  "Category": "Modding",
+  "CanContainContent": true,
+  "Modules": [
+    { "Name": "StreetRail", "Type": "Runtime", "LoadingPhase": "PostDefault" }
+  ],
+  "Plugins": [
+    { "Name": "SML", "Enabled": true, "SemVersion": "^3.12.1" }
+  ]
+}

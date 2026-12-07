@@ -1,0 +1,595 @@
+[
+  {
+    "id": "Deck12",
+    "collision_hulls": 20,
+    "materials": [
+      "Structure",
+      "Trim",
+      "Glass",
+      "Led",
+      "Duct",
+      "Paint"
+    ],
+    "bounds": [
+      [
+        0.0,
+        -603.0,
+        -62.0
+      ],
+      [
+        1600.0,
+        603.0,
+        110.0
+      ]
+    ]
+  },
+  {
+    "id": "Deck20",
+    "collision_hulls": 20,
+    "materials": [
+      "Structure",
+      "Trim",
+      "Glass",
+      "Led",
+      "Duct",
+      "Paint"
+    ],
+    "bounds": [
+      [
+        0.0,
+        -1003.0,
+        -62.0
+      ],
+      [
+        1600.0,
+        1003.0,
+        110.0
+      ]
+    ]
+  },
+  {
+    "id": "Box12",
+    "collision_hulls": 2,
+    "materials": [
+      "Structure"
+    ],
+    "bounds": [
+      [
+        0.0,
+        -460.0,
+        -100.0
+      ],
+      [
+        800.0,
+        460.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "id": "Box20",
+    "collision_hulls": 2,
+    "materials": [
+      "Structure"
+    ],
+    "bounds": [
+      [
+        0.0,
+        -700.0,
+        -100.0
+      ],
+      [
+        800.0,
+        700.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "id": "PierTrunk",
+    "collision_hulls": 1,
+    "materials": [
+      "Structure"
+    ],
+    "bounds": [
+      [
+        -100.0,
+        -100.0,
+        0.0
+      ],
+      [
+        100.0,
+        100.0,
+        100.0
+      ]
+    ]
+  },
+  {
+    "id": "PierArm",
+    "collision_hulls": 1,
+    "materials": [
+      "Structure"
+    ],
+    "bounds": [
+      [
+        -119.0,
+        -100.0,
+        0.0
+      ],
+      [
+        119.0,
+        100.0,
+        100.0
+      ]
+    ]
+  },
+  {
+    "id": "PierFoot",
+    "collision_hulls": 1,
+    "materials": [
+      "Structure"
+    ],
+    "bounds": [
+      [
+        -100.0,
+        -100.0,
+        -100.0
+      ],
+      [
+        100.0,
+        100.0,
+        0.0
+      ]
+    ]
+  },
+  {
+    "id": "Lamp",
+    "collision_hulls": 1,
+    "materials": [
+      "Trim",
+      "Led"
+    ],
+    "bounds": [
+      [
+        -15.0,
+        -180.0,
+        0.0
+      ],
+      [
+        15.0,
+        15.0,
+        645.0
+      ]
+    ]
+  },
+  {
+    "id": "JunctionYLeft12Deck",
+    "collision_hulls": 116,
+    "materials": [
+      "Structure",
+      "Trim",
+      "Glass",
+      "Led",
+      "Duct",
+      "Paint"
+    ],
+    "bounds": [
+      [
+        0.0,
+        -2519.992,
+        -62.0
+      ],
+      [
+        6701.5,
+        603.0,
+        110.0
+      ]
+    ]
+  },
+  {
+    "id": "JunctionYLeft12Box",
+    "collision_hulls": 15,
+    "materials": [
+      "Structure"
+    ],
+    "bounds": [
+      [
+        0.0,
+        -2396.15,
+        -200.0
+      ],
+      [
+        6630.0,
+        460.0,
+        -62.0
+      ]
+    ]
+  },
+  {
+    "id": "JunctionYRight12Deck",
+    "collision_hulls": 116,
+    "materials": [
+      "Structure",
+      "Trim",
+      "Glass",
+      "Led",
+      "Duct",
+      "Paint"
+    ],
+    "bounds": [
+      [
+        0.0,
+        -603.0,
+        -62.0
+      ],
+      [
+        6701.5,
+        2519.992,
+        110.0
+      ]
+    ]
+  },
+  {
+    "id": "JunctionYRight12Box",
+    "collision_hulls": 15,
+    "materials": [
+      "Structure"
+    ],
+    "bounds": [
+      [
+        0.0,
+        -460.0,
+        -200.0
+      ],
+      [
+        6630.0,
+        2396.15,
+        -62.0
+      ]
+    ]
+  },
+  {
+    "id": "JunctionT12Deck",
+    "collision_hulls": 154,
+    "materials": [
+      "Structure",
+      "Trim",
+      "Glass",
+      "Led",
+      "Duct",
+      "Paint"
+    ],
+    "bounds": [
+      [
+        0.0,
+        -603.0,
+        -62.0
+      ],
+      [
+        8000.0,
+        4000.0,
+        110.0
+      ]
+    ]
+  },
+  {
+    "id": "JunctionT12Box",
+    "collision_hulls": 25,
+    "materials": [
+      "Structure"
+    ],
+    "bounds": [
+      [
+        0.0,
+        -460.0,
+        -200.0
+      ],
+      [
+        8000.0,
+        4000.0,
+        -62.0
+      ]
+    ]
+  },
+  {
+    "id": "JunctionCross12Deck",
+    "collision_hulls": 64,
+    "materials": [
+      "Structure",
+      "Trim",
+      "Glass",
+      "Led",
+      "Duct",
+      "Paint"
+    ],
+    "bounds": [
+      [
+        0.0,
+        -1600.0,
+        -62.0
+      ],
+      [
+        3200.0,
+        1600.0,
+        110.0
+      ]
+    ]
+  },
+  {
+    "id": "JunctionCross12Box",
+    "collision_hulls": 8,
+    "materials": [
+      "Structure"
+    ],
+    "bounds": [
+      [
+        0.0,
+        -1600.0,
+        -200.0
+      ],
+      [
+        3200.0,
+        1600.0,
+        -62.0
+      ]
+    ]
+  },
+  {
+    "id": "JunctionCrossCurves12Deck",
+    "collision_hulls": 208,
+    "materials": [
+      "Structure",
+      "Trim",
+      "Glass",
+      "Led",
+      "Duct",
+      "Paint"
+    ],
+    "bounds": [
+      [
+        0.0,
+        -4000.0,
+        -62.0
+      ],
+      [
+        8000.0,
+        4000.0,
+        110.0
+      ]
+    ]
+  },
+  {
+    "id": "JunctionCrossCurves12Box",
+    "collision_hulls": 40,
+    "materials": [
+      "Structure"
+    ],
+    "bounds": [
+      [
+        0.0,
+        -4000.0,
+        -200.0
+      ],
+      [
+        8000.0,
+        4000.0,
+        -62.0
+      ]
+    ]
+  },
+  {
+    "id": "JunctionYLeft20Deck",
+    "collision_hulls": 132,
+    "materials": [
+      "Structure",
+      "Trim",
+      "Glass",
+      "Led",
+      "Duct",
+      "Paint"
+    ],
+    "bounds": [
+      [
+        0.0,
+        -3326.061,
+        -62.0
+      ],
+      [
+        8501.5,
+        1003.0,
+        110.0
+      ]
+    ]
+  },
+  {
+    "id": "JunctionYLeft20Box",
+    "collision_hulls": 19,
+    "materials": [
+      "Structure"
+    ],
+    "bounds": [
+      [
+        0.0,
+        -3063.655,
+        -200.0
+      ],
+      [
+        8350.0,
+        700.0,
+        -62.0
+      ]
+    ]
+  },
+  {
+    "id": "JunctionYRight20Deck",
+    "collision_hulls": 132,
+    "materials": [
+      "Structure",
+      "Trim",
+      "Glass",
+      "Led",
+      "Duct",
+      "Paint"
+    ],
+    "bounds": [
+      [
+        0.0,
+        -1003.0,
+        -62.0
+      ],
+      [
+        8501.5,
+        3326.061,
+        110.0
+      ]
+    ]
+  },
+  {
+    "id": "JunctionYRight20Box",
+    "collision_hulls": 19,
+    "materials": [
+      "Structure"
+    ],
+    "bounds": [
+      [
+        0.0,
+        -700.0,
+        -200.0
+      ],
+      [
+        8350.0,
+        3063.655,
+        -62.0
+      ]
+    ]
+  },
+  {
+    "id": "JunctionT20Deck",
+    "collision_hulls": 180,
+    "materials": [
+      "Structure",
+      "Trim",
+      "Glass",
+      "Led",
+      "Duct",
+      "Paint"
+    ],
+    "bounds": [
+      [
+        0.0,
+        -1003.0,
+        -62.0
+      ],
+      [
+        9600.0,
+        4800.0,
+        110.0
+      ]
+    ]
+  },
+  {
+    "id": "JunctionT20Box",
+    "collision_hulls": 30,
+    "materials": [
+      "Structure"
+    ],
+    "bounds": [
+      [
+        0.0,
+        -700.0,
+        -200.0
+      ],
+      [
+        9600.0,
+        4800.0,
+        -62.0
+      ]
+    ]
+  },
+  {
+    "id": "JunctionCross20Deck",
+    "collision_hulls": 88,
+    "materials": [
+      "Structure",
+      "Trim",
+      "Glass",
+      "Led",
+      "Duct",
+      "Paint"
+    ],
+    "bounds": [
+      [
+        0.0,
+        -2400.0,
+        -62.0
+      ],
+      [
+        4800.0,
+        2400.0,
+        110.0
+      ]
+    ]
+  },
+  {
+    "id": "JunctionCross20Box",
+    "collision_hulls": 12,
+    "materials": [
+      "Structure"
+    ],
+    "bounds": [
+      [
+        0.0,
+        -2400.0,
+        -200.0
+      ],
+      [
+        4800.0,
+        2400.0,
+        -62.0
+      ]
+    ]
+  },
+  {
+    "id": "JunctionCrossCurves20Deck",
+    "collision_hulls": 240,
+    "materials": [
+      "Structure",
+      "Trim",
+      "Glass",
+      "Led",
+      "Duct",
+      "Paint"
+    ],
+    "bounds": [
+      [
+        0.0,
+        -4800.0,
+        -62.0
+      ],
+      [
+        9600.0,
+        4800.0,
+        110.0
+      ]
+    ]
+  },
+  {
+    "id": "JunctionCrossCurves20Box",
+    "collision_hulls": 48,
+    "materials": [
+      "Structure"
+    ],
+    "bounds": [
+      [
+        0.0,
+        -4800.0,
+        -200.0
+      ],
+      [
+        9600.0,
+        4800.0,
+        -62.0
+      ]
+    ]
+  }
+]
