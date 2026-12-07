@@ -485,8 +485,8 @@ def sharp_corners(chain, degrees=30.0):
     return out
 
 
-def lamps(j, spacing=30.0, inset=0.15):
-    """Lampioni sul bordo, ogni 30 m al centro di ogni catena; spostati di qualche metro se cadono in uno spigolo
+def lamps(j, spacing=50.0, inset=0.15):
+    """Lampioni sul bordo, ogni 50 m al centro di ogni catena; spostati di qualche metro se cadono in uno spigolo
     o accanto al palo di un segnale."""
     spots = j.signal_spots()
     out = []

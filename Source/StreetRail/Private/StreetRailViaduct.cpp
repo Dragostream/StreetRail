@@ -55,7 +55,7 @@ namespace
     constexpr double PierPlinthHalfWidth = 150.0;
     constexpr double PierPlinthMaximumStep = 300.0;
 
-    constexpr double LampSpacing = 3000.0;
+    constexpr double LampSpacing = 5000.0;          // un lampione ogni 50 m, alternati sui due lati (0.2.2)
     constexpr double LampInset = 15.0;              // palo sul bordo, 15 cm dentro
 
     // Franco sotto l'impalcato misurato ogni 2,5 m: il cassone non scende sotto le fondazioni o il terreno.
