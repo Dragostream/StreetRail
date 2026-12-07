@@ -16,7 +16,7 @@ The **Street Rail** milestone is set for HUB tier 2 (100 Concrete). Once it is u
 
 - The tracks on the deck are **vanilla railroad tracks**, joined to the next viaduct, junction or free track end: trains, stations and signals work as usual.
 - Double track runs on the right, one way per track, with **block signals** along the viaduct (their cost is added).
-- Box girder deeper over the piers; Y piers above 16 m and columns below, down to the ground (up to 600 m); glass parapets, LED strips and the game's own **street lights**, lit only at night.
+- Box girder; Y piers above 16 m and columns below, down to the ground (up to 600 m); glass parapets, LED strips and the game's own **street lights**, lit only at night.
 - Cost every 16 m: Single Track 6 Concrete, 2 Steel Beams, 2 Steel Pipes; Double Track 10 Concrete, 4 Steel Beams, 4 Steel Pipes.
 
 **Rail Junctions**: twenty prefabs, **Y Left**, **Y Right**, **T**, **Diamond** crossing and **4-Way**, single or double track, light or dark. Aim at the free end of a viaduct of the same width and the junction snaps on (scroll to choose which arm attaches); elsewhere it sits on the ground and the wheel turns it. The vanilla tracks, switches, switch levers and signals come with it: a **path signal** on every track going in and a **block signal** on every track coming out.
