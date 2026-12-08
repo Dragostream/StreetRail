@@ -38,8 +38,9 @@ namespace
     constexpr double TrackPieceLength = 9600.0;
     constexpr double TrackPointSpacing = 1200.0;
 
-    // Impalcato del moderno: soletta e sbalzi nella mesh fino a 62 cm, sotto il cassone alto da 2 m (a metà
-    // campata) a 4,4 m (sui piloni).
+    // Impalcato del moderno: soletta e sbalzi nella mesh fino a 62 cm, sotto il cassone alto 2 m, piatto su tutta
+    // la lunghezza (0.2.3, richiesta dell'utente: niente parte più alta sopra i piloni). DepthAtPier resta solo come
+    // profondità delle misure del terreno sotto l'impalcato.
     constexpr double DepthMidSpan = 200.0;
     constexpr double DepthAtPier = 440.0;
     constexpr double BoxPieceLength = 800.0;
@@ -162,13 +163,10 @@ namespace
         return Frames;
     }
 
-    // Altezza del cassone: massima sui piloni, minima a metà campata e alle estremità, così due viadotti
-    // agganciati hanno sempre la stessa sezione al giunto.
-    double DeckDepthAt(double Distance, double Length)
+    // Altezza del cassone: uguale ovunque (piatto), così anche due viadotti agganciati hanno la stessa sezione.
+    double DeckDepthAt(double /*Distance*/, double /*Length*/)
     {
-        const double Spacing = Length / PierCount(Length);
-        const double Phase = FMath::Fractional(Distance / Spacing + 0.5);
-        return DepthMidSpan + (DepthAtPier - DepthMidSpan) * FMath::Pow(FMath::Abs(2.0 * Phase - 1.0), 2.6);
+        return DepthMidSpan; // cassone piatto
     }
 
     void SanitizeGround(TArray<float>& Values, int32 Maximum)
@@ -594,7 +592,7 @@ void AStreetRailViaduct::UpdateGeometry(AActor& TargetActor, const FStreetRailRo
                 continue; // nessun terreno sotto (o dato mancante): niente pilone
             }
             const double Ground = CurrentRoute.PierGround[Index];
-            const double Top = Frame.Center.Z - DepthAtPier + PierIntoDeck;
+            const double Top = Frame.Center.Z - DepthMidSpan + PierIntoDeck;
             const double Height = Top - Ground;
             if (Height < PierMinimumColumn || Height > PierMaximumDrop + 1000.0)
             {
@@ -689,7 +687,7 @@ void AStreetRailViaduct::MeasureGround(const AActor& Origin, FStreetRailRoute& C
         {
             break;
         }
-        const double Top = Frame.Center.Z - DepthAtPier + PierIntoDeck;
+        const double Top = Frame.Center.Z - DepthMidSpan + PierIntoDeck;
         const double Drop = PierTraceLift + (Frame.Center.Z - Top) + PierMaximumDrop;
         const FVector Local = Frame.Center + FVector(0, 0, PierTraceLift);
         const FVector Start = Transform.TransformPosition(Local);
@@ -1001,12 +999,15 @@ void AStreetRailHologram::SetHologramLocationAndRotation(const FHitResult& Hit)
         bValidStart = !bWrongWidthEnd && Defaults && Hit.bBlockingHit;
         if (bValidStart)
         {
-            const AFGBuildableFoundation* Foundation = Cast<AFGBuildableFoundation>(Hit.GetActor());
+            // Sulle fondazioni (anche quelle disegnate come istanze) il viadotto prende il loro verso e la loro
+            // griglia da 1 m: così resta dritto con i blocchi davanti, dietro e ai lati (0.2.3).
+            const AFGBuildableFoundation* Foundation = GetHitFoundation(Hit);
             const FVector Aim = Hit.TraceEnd - Hit.TraceStart;
             const double BaseYaw = Foundation ? Foundation->GetActorRotation().Yaw : FMath::GridSnap(Aim.Rotation().Yaw, 15.0);
             RaiseBaseYaw = BaseYaw;
             const double Yaw = FMath::UnwindDegrees(BaseYaw + FreeStartYaw);
-            SetActorLocationAndRotation(Hit.ImpactPoint + FVector(0, 0, 2), FRotator(0, Yaw, 0));
+            const FVector Point = Foundation ? SnapToFoundationGrid(*Foundation, Hit.ImpactPoint, FoundationGrid) : FVector(Hit.ImpactPoint);
+            SetActorLocationAndRotation(Point + FVector(0, 0, 2), FRotator(0, Yaw, 0));
             UpdateRoute(GetActorLocation() + GetActorForwardVector() * SectionLength, Yaw);
             RefreshStartPreview();
         }
@@ -1024,7 +1025,18 @@ void AStreetRailHologram::SetHologramLocationAndRotation(const FHitResult& Hit)
         UpdatePreview();
         return;
     }
-    EndGround = Hit.ImpactPoint + FVector(0, 0, 2.0);
+    FVector EndPoint = Hit.ImpactPoint;
+    if (const AFGBuildableFoundation* Foundation = GetHitFoundation(Hit))
+    {
+        EndPoint = SnapToFoundationGrid(*Foundation, EndPoint, FoundationGrid);
+    }
+    // Quasi dritto davanti alla partenza: dritto del tutto (niente pezzi appena storti).
+    const FVector Local = GetActorTransform().InverseTransformPosition(EndPoint);
+    if (Local.X > 0.0 && FMath::Abs(Local.Y) <= Local.X * FMath::Tan(FMath::DegreesToRadians(StraightSnapDegrees)))
+    {
+        EndPoint = GetActorTransform().TransformPosition(FVector(Local.X, 0.0, Local.Z));
+    }
+    EndGround = EndPoint + FVector(0, 0, 2.0);
     bHasEndGround = true;
     AimEnd(ReachableEnd(EndGround));
 }

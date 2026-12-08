@@ -15,6 +15,8 @@ class UMaterialInterface;
 class UMeshComponent;
 class UStaticMesh;
 class UStaticMeshComponent;
+class AFGBuildableFoundation;
+struct FHitResult;
 
 DECLARE_LOG_CATEGORY_EXTERN(LogStreetRail, Log, All);
 
@@ -24,7 +26,9 @@ namespace StreetRail
     constexpr double SnapRange = 2000.0;            // mirando al pezzo stesso o ai suoi binari, segnali e scambi
     constexpr double FreeSnapRange = 600.0;         // mirando ad altro (terreno, rocce, fondazioni)
     constexpr double RaySnapRange = 600.0;          // distanza dell'estremità dalla linea di mira
-    constexpr double WrongWidthRange = 400.0;
+    constexpr double WrongWidthRange = 250.0;      // solo mirando entro 2,5 m da una estremita di altra larghezza
+    constexpr double FoundationGrid = 100.0;        // passo della griglia sulle fondazioni (dal centro del blocco)
+    constexpr double StraightSnapDegrees = 2.5;     // arrivo entro 2,5° dalla dritta: dritto
     constexpr double TrackLinkTolerance = 60.0;     // estremità di binario esterne a meno di 60 cm: si collegano
     constexpr double SlabDepth = 62.0;              // soletta e sbalzi; sotto c'è il cassone
     constexpr double PierIntoDeck = 30.0;
@@ -57,6 +61,11 @@ namespace StreetRail
 
     bool IsBuildingActor(const AActor* Actor);
     bool IsLandscapeActor(const AActor* Actor);
+
+    // Fondazione colpita dalla mira (anche se il gioco la disegna come istanza astratta), o nullptr.
+    const AFGBuildableFoundation* GetHitFoundation(const FHitResult& Hit);
+    // Punto portato sulla griglia della fondazione (passo in cm, dal centro del blocco), alla quota del punto.
+    FVector SnapToFoundationGrid(const AFGBuildableFoundation& Foundation, const FVector& Point, double Step);
     // Prima superficie solida tra From e To: salta Ignored, i volumi, i binari e (a richiesta) le costruzioni.
     bool FirstSolid(const UWorld* World, const FVector& From, const FVector& To, const AActor* Ignored,
         FHitResult& Result, bool bSkipBuildings = false);

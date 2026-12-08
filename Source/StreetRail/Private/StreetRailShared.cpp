@@ -1,5 +1,7 @@
 #include "StreetRailShared.h"
 
+#include "AbstractInstanceManager.h"
+#include "Buildables/FGBuildableFoundation.h"
 #include "Buildables/FGBuildable.h"
 #include "Buildables/FGBuildableRailroadSignal.h"
 #include "Buildables/FGBuildableRailroadSwitchControl.h"
@@ -82,6 +84,34 @@ namespace StreetRail
     {
         static const FName LandscapeName(TEXT("LandscapeProxy"));
         return IsActorOfClassNamed(Actor, LandscapeName);
+    }
+
+    const AFGBuildableFoundation* GetHitFoundation(const FHitResult& Hit)
+    {
+        AActor* Actor = Hit.GetActor();
+        if (const AFGBuildableFoundation* Foundation = Cast<AFGBuildableFoundation>(Actor))
+        {
+            return Foundation;
+        }
+        if (AAbstractInstanceManager* Manager = Cast<AAbstractInstanceManager>(Actor))
+        {
+            FInstanceHandle Handle;
+            if (Manager->ResolveHit(Hit, Handle))
+            {
+                return Cast<AFGBuildableFoundation>(Handle.GetOwner());
+            }
+        }
+        return nullptr;
+    }
+
+    FVector SnapToFoundationGrid(const AFGBuildableFoundation& Foundation, const FVector& Point, double Step)
+    {
+        const FTransform Transform = Foundation.GetActorTransform();
+        FVector Local = Transform.InverseTransformPosition(Point);
+        Local.X = FMath::GridSnap(Local.X, Step);
+        Local.Y = FMath::GridSnap(Local.Y, Step);
+        const FVector Snapped = Transform.TransformPosition(Local);
+        return FVector(Snapped.X, Snapped.Y, Point.Z);
     }
 
     bool GetWorldPorts(const AActor* Actor, TArray<FTransform>& OutPorts, double& OutWidth)
@@ -222,6 +252,7 @@ namespace StreetRail
             {
                 continue;
             }
+            const int32 Kind = FMath::IsNearlyEqual(Port.Width, Width, 1.0) ? 0 : 1;
             double Score = NoScore;
             if (Hit.bBlockingHit)
             {
@@ -231,7 +262,9 @@ namespace StreetRail
                     Score = Near;
                 }
             }
-            if (bHasRay)
+            // Un'estremità dell'altra larghezza blocca solo se si mira proprio lì, non se sta lungo la linea di mira
+            // (0.2.3: in mezzo a tanti pezzi singoli e doppi la posa risultava non valida quasi ovunque).
+            if (bHasRay && Kind == 0)
             {
                 const double Along = FVector::DotProduct(Location - RayOrigin, RayDirection);
                 if (Along > 0.0 && Along <= RayLimit)
@@ -244,7 +277,6 @@ namespace StreetRail
                     }
                 }
             }
-            const int32 Kind = FMath::IsNearlyEqual(Port.Width, Width, 1.0) ? 0 : 1;
             if (Score < BestScore[Kind] && !IsStreetRailPortJoined(All, Port))
             {
                 BestScore[Kind] = Score;

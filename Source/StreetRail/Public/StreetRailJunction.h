@@ -74,6 +74,8 @@ public:
 
     const TArray<FTransform>& GetPorts() const { return Ports; }
     double GetDeckWidth() const { return DeckWidth; }
+    // Centro dell'incrocio in pianta (sistema locale), dai suoi ingombri: l'ologramma libero si prende da qui.
+    FVector GetPlanCenter() const;
     const TArray<TObjectPtr<AFGBuildable>>& GetFixtures() const { return Fixtures; }
     int32 GetSignalCount() const { return Signals.Num(); }
     TSubclassOf<UFGRecipe> GetPathSignalRecipe() const { return PathSignalRecipe; }

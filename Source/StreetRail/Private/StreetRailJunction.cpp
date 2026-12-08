@@ -2,6 +2,7 @@
 
 #include "StreetRailShared.h"
 
+#include "Buildables/FGBuildableFoundation.h"
 #include "Buildables/FGBuildableRailroadSignal.h"
 #include "Buildables/FGBuildableRailroadSwitchControl.h"
 #include "Buildables/FGBuildableRailroadTrack.h"
@@ -291,6 +292,27 @@ void AStreetRailJunction::MeasureGround(const AActor& Origin, TArray<float>& Out
     SanitizeJunctionGround(OutPierGround);
 }
 
+FVector AStreetRailJunction::GetPlanCenter() const
+{
+    FBox Bounds(ForceInit);
+    for (const FStreetRailBox& Box : ClearanceBoxes)
+    {
+        const FQuat Rotation(FRotator(0.0, Box.Yaw, 0.0));
+        for (const double X : {-1.0, 1.0})
+        {
+            for (const double Y : {-1.0, 1.0})
+            {
+                Bounds += Box.Center + Rotation.RotateVector(FVector(X * Box.Extent.X, Y * Box.Extent.Y, 0.0));
+            }
+        }
+    }
+    for (const FTransform& Port : Ports)
+    {
+        Bounds += Port.GetLocation();
+    }
+    return Bounds.IsValid ? FVector(Bounds.GetCenter().X, Bounds.GetCenter().Y, 0.0) : FVector::ZeroVector;
+}
+
 void AStreetRailJunction::MakeClearance(TArray<FFGClearanceData>& Data) const
 {
     for (const FStreetRailBox& Box : ClearanceBoxes)
@@ -511,8 +533,15 @@ void AStreetRailJunctionHologram::SetHologramLocationAndRotation(const FHitResul
     const bool bWrongWidth = Defaults && FindPort(*this, Hit, Defaults->GetDeckWidth(), Port) == EPortSearch::WrongWidth;
     bValidPlacement = Defaults && Hit.bBlockingHit && !bWrongWidth;
     const FVector Aim = Hit.TraceEnd - Hit.TraceStart;
-    const double Yaw = FMath::UnwindDegrees(FMath::GridSnap(Aim.Rotation().Yaw, 15.0) + FreeYaw);
-    SetActorLocationAndRotation(Hit.ImpactPoint + FVector(0, 0, 2), FRotator(0.0, Yaw, 0.0));
+    // Sulle fondazioni prende il loro verso e la loro griglia da 1 m (0.2.3: prima restava un po' storto).
+    const AFGBuildableFoundation* Foundation = GetHitFoundation(Hit);
+    const double BaseYaw = Foundation ? Foundation->GetActorRotation().Yaw : FMath::GridSnap(Aim.Rotation().Yaw, 15.0);
+    const double Yaw = FMath::UnwindDegrees(BaseYaw + FreeYaw);
+    // Libero: il centro dell'incrocio sta sul punto mirato (non l'estremità d'ingresso), così si vede e si sposta meglio.
+    const FRotator Rotation(0.0, Yaw, 0.0);
+    const FVector Center = Defaults ? Rotation.RotateVector(Defaults->GetPlanCenter()) : FVector::ZeroVector;
+    const FVector Point = Foundation ? SnapToFoundationGrid(*Foundation, Hit.ImpactPoint, FoundationGrid) : FVector(Hit.ImpactPoint);
+    SetActorLocationAndRotation(Point + FVector(0, 0, 2) - Center, Rotation);
     UpdatePreview();
 }
 
