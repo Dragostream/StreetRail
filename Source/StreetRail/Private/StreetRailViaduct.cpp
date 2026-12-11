@@ -222,11 +222,15 @@ namespace
     }
 
     USplineMeshComponent* SplinePiece(AActor& Owner, TArray<TObjectPtr<USplineMeshComponent>>& Pieces, int32 Index,
-        UStaticMesh* Mesh, bool bPreview, bool bCollision)
+        UStaticMesh* Mesh, bool bPreview, bool bCollision, const TCHAR* Prefix)
     {
         if (Index == Pieces.Num())
         {
-            USplineMeshComponent* Piece = NewObject<USplineMeshComponent>(&Owner);
+            USplineMeshComponent* Piece = NewObject<USplineMeshComponent>(&Owner, BuiltComponentName(bPreview, Prefix, Index));
+            if (!bPreview)
+            {
+                Piece->SetNetAddressable();
+            }
             Owner.AddInstanceComponent(Piece);
             Piece->SetupAttachment(Owner.GetRootComponent());
             Piece->SetMobility(EComponentMobility::Movable);
@@ -261,7 +265,7 @@ namespace
     {
         while (Pieces.Num() > Count)
         {
-            Pieces.Pop()->DestroyComponent();
+            DestroyNamedComponent(Pieces.Pop());
         }
     }
 
@@ -513,7 +517,7 @@ void AStreetRailViaduct::UpdateGeometry(AActor& TargetActor, const FStreetRailRo
     {
         const double Start = double(Index) / DeckCount;
         const double End = double(Index + 1) / DeckCount;
-        USplineMeshComponent* Piece = SplinePiece(TargetActor, Parts.DeckPieces, Index, DeckMesh, bPreview, true);
+        USplineMeshComponent* Piece = SplinePiece(TargetActor, Parts.DeckPieces, Index, DeckMesh, bPreview, true, TEXT("StreetRailDeck"));
         if (!bPreview)
         {
             ApplyMaterials(*Piece);
@@ -558,7 +562,7 @@ void AStreetRailViaduct::UpdateGeometry(AActor& TargetActor, const FStreetRailRo
                 }
                 const double AlphaFrom = Sampler.AlphaAt(From);
                 const double AlphaTo = Sampler.AlphaAt(To);
-                USplineMeshComponent* Piece = SplinePiece(TargetActor, Parts.BoxPieces, BoxIndex++, BoxMesh, bPreview, true);
+                USplineMeshComponent* Piece = SplinePiece(TargetActor, Parts.BoxPieces, BoxIndex++, BoxMesh, bPreview, true, TEXT("StreetRailBox"));
                 if (!bPreview)
                 {
                     ApplyMaterials(*Piece);
@@ -1417,7 +1421,7 @@ void AStreetRailHologram::UpdateTrackPreview()
             {
                 const double From = Step * Index;
                 const double To = Step * (Index + 1);
-                USplineMeshComponent* Piece = SplinePiece(*this, Geometry.TrackPieces, PieceIndex++, Mesh, true, false);
+                USplineMeshComponent* Piece = SplinePiece(*this, Geometry.TrackPieces, PieceIndex++, Mesh, true, false, TEXT("StreetRailTrackPreview"));
                 Piece->SetStartAndEnd(Sampler.OffsetPoint(From, Offset), Sampler.OffsetDerivative(From, Offset) * Step,
                     Sampler.OffsetPoint(To, Offset), Sampler.OffsetDerivative(To, Offset) * Step, false);
                 FinishPiece(Piece);

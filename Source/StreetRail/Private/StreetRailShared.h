@@ -74,6 +74,12 @@ namespace StreetRail
         UMaterialInterface* Led);
     UStaticMeshComponent* AddMesh(AActor& Owner, FStreetRailGeometry& Parts, int32& Index, UStaticMesh* Mesh,
         bool bPreview, const FTransform& Transform);
+    // Nome fisso (Prefisso_Indice) dei pezzi costruiti, uguale su server e client: così si possono rendere
+    // indirizzabili in rete e chi ci cammina sopra in multiplayer non viene più corretto all'indietro (0.2.4,
+    // come FGSplineMeshGenerationLibrary del gioco). Gli ologrammi restano senza nome.
+    FName BuiltComponentName(bool bPreview, const TCHAR* Prefix, int32 Index);
+    // Prima di distruggere un pezzo con nome fisso si libera il nome, per poterlo ricreare subito.
+    void DestroyNamedComponent(UActorComponent* Component);
     void AddLampLight(AActor& Owner, FStreetRailGeometry& Parts, int32& Index, const FVector& Position);
     // Lampione del gioco (Street Light) al posto di quello vecchio: EdgePoint è il piede vecchio sul cordolo, con
     // -Y locale verso i binari. La forma (altezza, braccio) si legge dai limiti della mesh: se la lampada passa

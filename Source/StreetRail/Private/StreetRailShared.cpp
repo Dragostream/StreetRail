@@ -373,12 +373,32 @@ namespace StreetRail
         }
     }
 
+    FName BuiltComponentName(bool bPreview, const TCHAR* Prefix, int32 Index)
+    {
+        return bPreview ? FName(NAME_None) : FName(*FString::Printf(TEXT("%s_%d"), Prefix, Index));
+    }
+
+    void DestroyNamedComponent(UActorComponent* Component)
+    {
+        if (!Component)
+        {
+            return;
+        }
+        Component->Rename(nullptr, nullptr, REN_DontCreateRedirectors | REN_NonTransactional | REN_DoNotDirty);
+        Component->DestroyComponent();
+    }
+
     UStaticMeshComponent* AddMesh(AActor& Owner, FStreetRailGeometry& Parts, int32& Index, UStaticMesh* Mesh,
         bool bPreview, const FTransform& Transform)
     {
         if (Index == Parts.Meshes.Num())
         {
-            UStaticMeshComponent* Component = NewObject<UStaticMeshComponent>(&Owner);
+            UStaticMeshComponent* Component = NewObject<UStaticMeshComponent>(&Owner,
+                BuiltComponentName(bPreview, TEXT("StreetRailMesh"), Index));
+            if (!bPreview)
+            {
+                Component->SetNetAddressable();
+            }
             Owner.AddInstanceComponent(Component);
             Component->SetupAttachment(Owner.GetRootComponent());
             Component->SetMobility(EComponentMobility::Movable);
@@ -526,7 +546,7 @@ namespace StreetRail
     {
         while (Parts.Meshes.Num() > MeshCount)
         {
-            Parts.Meshes.Pop()->DestroyComponent();
+            DestroyNamedComponent(Parts.Meshes.Pop());
         }
         while (Parts.Lights.Num() > LightCount)
         {
